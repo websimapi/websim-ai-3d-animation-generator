@@ -4,10 +4,11 @@ import * as THREE from 'three';
  * Creates an animation clip by calling an AI model.
  * @param {Array<{name: string, parent: string|null}>} skeleton - The bone structure of the model.
  * @param {string} prompt - The user's text prompt for the animation.
+ * @param {string} filename - The filename of the model, used as a hint for the creature type.
  * @returns {Promise<THREE.AnimationClip>} - A promise that resolves to a Three.js AnimationClip.
  */
-export async function createAnimation(skeleton, prompt) {
-    const aiPrompt = buildAIPrompt(skeleton, prompt);
+export async function createAnimation(skeleton, prompt, filename) {
+    const aiPrompt = buildAIPrompt(skeleton, prompt, filename);
 
     const completion = await websim.chat.completions.create({
         messages: [aiPrompt],
@@ -20,13 +21,15 @@ export async function createAnimation(skeleton, prompt) {
     return parseAIResponseToAnimationClip(result);
 }
 
-function buildAIPrompt(skeleton, prompt) {
+function buildAIPrompt(skeleton, prompt, filename) {
     const boneList = skeleton.map(bone => `- ${bone.name} (parent: ${bone.parent || 'root'})`).join('\n');
     
     return {
         role: "system",
         content: `You are an expert 3D animator. Your task is to generate keyframe animation data for a given 3D model skeleton based on a user's prompt.
 Respond ONLY with JSON that matches the specified schema. Do not include any other text, explanations, or markdown formatting.
+
+The model is from a file named "${filename}". Use this name as a strong hint for what kind of creature you are animating (e.g., "humanoid.glb", "quadruped_wolf.glb", "dragon.glb").
 
 The user wants an animation described as: "${prompt}"
 

@@ -11,6 +11,7 @@ const loadingIndicator = document.getElementById('loading-indicator');
 
 let viewer;
 let currentSkeleton = null;
+let currentModelFilename = null;
 
 function init() {
     viewer = new Viewer(canvas);
@@ -29,6 +30,7 @@ async function handleFileLoad(event) {
     const file = event.target.files[0];
     if (!file) return;
 
+    currentModelFilename = file.name;
     statusText.textContent = 'Loading model...';
     generateButton.disabled = true;
 
@@ -45,6 +47,7 @@ async function handleFileLoad(event) {
         modelInfo.textContent = 'Failed to load model.';
         statusText.textContent = `Error: ${error.message}`;
         currentSkeleton = null;
+        currentModelFilename = null;
     }
     updateUI();
 }
@@ -60,7 +63,7 @@ async function handleGenerateAnimation() {
 
     try {
         const prompt = promptInput.value.trim();
-        const animationClip = await createAnimation(currentSkeleton, prompt);
+        const animationClip = await createAnimation(currentSkeleton, prompt, currentModelFilename);
         
         statusText.textContent = 'Animation received, playing now.';
         viewer.playAnimation(animationClip);
@@ -96,4 +99,3 @@ function updateUI() {
 }
 
 init();
-
