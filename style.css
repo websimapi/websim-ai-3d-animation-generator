@@ -1,0 +1,141 @@
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #111;
+    color: #eee;
+}
+
+#c {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#ui-container {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 320px;
+    background: rgba(30, 30, 30, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 10;
+}
+
+h1 {
+    font-size: 1.5em;
+    margin: 0 0 10px 0;
+    text-align: center;
+    color: #fff;
+}
+
+.ui-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-weight: bold;
+    font-size: 0.9em;
+    color: #bbb;
+}
+
+input[type="file"] {
+    font-size: 0.9em;
+}
+
+input::file-selector-button {
+    border: 1px solid #444;
+    padding: .5em .8em;
+    border-radius: 6px;
+    background-color: #333;
+    color: #eee;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+input::file-selector-button:hover {
+    background-color: #444;
+}
+
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 80px;
+    background: #222;
+    border: 1px solid #444;
+    border-radius: 6px;
+    color: #eee;
+    padding: 8px;
+    font-family: inherit;
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #007aff;
+}
+
+button {
+    padding: 10px 15px;
+    font-size: 1em;
+    font-weight: bold;
+    background-color: #007aff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover:not(:disabled) {
+    background-color: #0056b3;
+}
+
+button:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.info-text {
+    font-size: 0.85em;
+    color: #999;
+    margin: 0;
+    min-height: 1.2em;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#loading-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+}
+
+.spinner {
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top: 3px solid #fff;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
