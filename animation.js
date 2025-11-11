@@ -22,44 +22,37 @@ export async function createAnimation(skeleton, prompt, filename) {
 }
 
 function buildAIPrompt(skeleton, prompt, filename) {
-    const boneList = skeleton.map(bone => `- ${bone.name} (parent: ${bone.parent || 'root'})`).join('\n');
+    const boneList = skeleton.map(bone => bone.name).join(', ');
     
     return {
         role: "system",
-        content: `You are an expert 3D animator. Your task is to generate keyframe animation data for a given 3D model skeleton based on a user's prompt.
-Respond ONLY with JSON that matches the specified schema. Do not include any other text, explanations, or markdown formatting.
+        content: `You are an expert 3D animator. Generate keyframe data for a 3D model based on a prompt.
+Respond ONLY with JSON matching the specified schema.
 
-The model is from a file named "${filename}". Use this name as a strong hint for what kind of creature you are animating (e.g., "humanoid.glb", "quadruped_wolf.glb", "dragon.glb").
+Model type hint (from filename): "${filename}"
+User animation prompt: "${prompt}"
 
-The user wants an animation described as: "${prompt}"
+Available bones: ${boneList}
 
-Here is the skeleton structure:
-${boneList}
+Animate the major bones to create the animation. The animation should be 1-3 seconds long.
 
-Generate keyframes for the important bones to create this animation. You don't need to animate every single bone. Focus on the major movements.
-The animation should last for a reasonable duration for the action, typically between 1 to 3 seconds.
-
-The JSON output should follow this schema:
+JSON Schema:
 {
-  "duration": number, // Total duration of the animation in seconds.
+  "duration": number, // in seconds
   "tracks": [
     {
-      "boneName": string, // Name of the bone to animate. Must match a name from the skeleton structure.
-      "type": "quaternion" | "vector", // "quaternion" for rotation, "vector" for position/scale. Use "quaternion" for almost all bone animations.
+      "boneName": string, // Must be one of the available bones.
+      "type": "quaternion", // Use "quaternion" for rotation.
       "keyframes": [
-        {
-          "time": number, // Time in seconds for this keyframe. Starts at 0.
-          "value": [number, number, number, number] | [number, number, number] // Array of numbers. 4 for quaternion (x, y, z, w), 3 for vector (x, y, z).
-        }
+        { "time": number, "value": [number, number, number, number] } // time in secs, value is [x, y, z, w]
       ]
     }
   ]
 }
 
-Quaternion values should be normalized. For a neutral rotation, use [0, 0, 0, 1].
-Vector values for position are offsets from the bone's resting position. For a neutral position, use [0, 0, 0].
-
-Create a concise, smooth animation for "${prompt}". Pay attention to timing and easing. The first keyframe for each track should usually be at time 0.
+- For rotations, use quaternions. A neutral rotation is [0, 0, 0, 1].
+- The first keyframe for each track should be at time 0.
+- Create a smooth animation for "${prompt}".
 `
     };
 }
